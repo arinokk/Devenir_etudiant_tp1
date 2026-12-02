@@ -399,3 +399,69 @@ footer p { margin: 0; }
     animation-duration: .01ms !important;
   }
 }
+
+/* ---------- Dark mode ----------
+   Follows the operating system setting. Because every colour is a variable,
+   only the variables need new values here. */
+
+:root { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f1eef8;
+    --text: #d6d1e2;
+    --muted: #a59fb3;
+    --accent: #8f7cf0;
+    --accent-dark: #b3a5ff;
+    --accent-soft: #2a2447;
+    --accent-ring: rgba(143, 124, 240, .3);
+    --line: #2f2a40;
+    --surface: #1b1828;
+    --surface-alt: #221e31;
+    --page: #121019;
+    --input-bg: #15131f;
+    --input-border: #3a3450;
+    --placeholder: #6f6982;
+    --green: #6fd3a2;
+    --green-bg: #13271e;
+    --green-line: #1f4a35;
+    --red: #ff8fa8;
+    --red-bg: #2d1520;
+    --red-line: #5a2536;
+    --info: #c2b6ff;
+    --info-bg: #241f3d;
+    --info-line: #3b3363;
+    --hero-start: #2b2170;
+    --hero-end: #5a45b0;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
+  }
+
+  button { color: #120f1d; }
+  button:hover { color: #120f1d; background: var(--accent-dark); }
+  .button-secondary, .button-remove { color: var(--accent-dark); }
+}
+
+/* ---------- Very small phones ---------- */
+
+@media (max-width: 650px) {
+  /* 16px stops iPhones from zooming in when an input is tapped */
+  input { font-size: 16px; }
+}
+
+@media (max-width: 380px) {
+  .weighted-row { grid-template-columns: 1fr auto; }
+  .weighted-row > div:nth-child(2) { grid-column: 1; }
+  .button-remove { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+}
+
+/* ---------- Printing ----------
+   Lets a student print or save their results as a clean PDF. */
+
+@media print {
+  body { background: #fff; color: #000; }
+  .hero { padding: 0 0 12px; color: #000; background: none; }
+  .hero h1, .hero-description, .eyebrow { color: #000; }
+  .scale-pill, .section-nav, button, footer, noscript { display: none !important; }
+  .container { width: 100%; margin: 0; }
+  .intro, .calculator-card { box-shadow: none; border-color: #ccc; break-inside: avoid; }
+}
