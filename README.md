@@ -1,6 +1,7 @@
 # Grade Calculator
 
-**Live app:** https://github.com/arinokk, https://github.com/MARIBarS, https://github.com/VahagnZeynalyan, https://github.com/NarineManukyan-git, https://github.com/MariaAghajanyan;
+**Live app:** Add your GitHub Pages URL here after publishing.
+
 A one-page grade calculator for students using the 20-point grading scale. Grades go from 0 to 20 in steps of 0.5 (0, 0.5, 1, … 19.5, 20); any other value is rejected with a clear message. It is built with plain HTML, CSS and JavaScript. There are no frameworks, packages, logins or external services.
 
 ## Features
@@ -30,8 +31,23 @@ A one-page grade calculator for students using the 20-point grading scale. Grade
 - `.github/` — pull request and issue templates
 
 ## Team contributions
-- Simple average, Weighted average: Mari Barsegyan
-- professional design and final exam change: Arina
-- Dark mode, print and small phones. HTML structure and accessibility: Narine Manukyan
-- French mention, pass or fail section: Maria Aghajanyan
-- Documentation and GitHub templates and shared helpers refactor: Vahagn Zeynalyan
+- Simple average and weighted average: Mari Barsegyan
+- Final exam and professional design: Arina
+- HTML structure and accessibility, dark mode, print and small phones: Narine Manukyan
+- French mention and pass/fail: Maria Aghajanyan
+- Documentation and GitHub templates: Vahagn Zeynalyan
+
+### GitHub profiles
+- Arina: https://github.com/arinokk
+- Mari Barsegyan: https://github.com/MARIBarS
+- Vahagn Zeynalyan: https://github.com/VahagnZeynalyan
+- Narine Manukyan: https://github.com/NarineManukyan-git
+- Maria Aghajanyan: https://github.com/MariaAghajanyan
+
+## Collaboration workflow
+1. Pull the latest `main`: `git checkout main && git pull`
+2. Create a branch for your change: `git checkout -b feature/short-description` (use `fix/...` for bug fixes, `docs/...` for documentation)
+3. Make small commits with clear messages, e.g. `Fix pass/fail message for grades just below 10`
+4. Push and open a pull request. The PR template asks what changed and how you tested it.
+5. Request a review from a teammate. Merge only after approval. Do not push feature work directly to `main`.
+6. Report bugs as GitHub Issues using the bug report template, and link the fixing PR with `Closes #<issue number>`.
