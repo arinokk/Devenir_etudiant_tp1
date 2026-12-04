@@ -1,7 +1,5 @@
 # Grade Calculator
 
-**Live app:** Add your GitHub Pages URL here after publishing.
-
 A one-page grade calculator for students using the 20-point grading scale. Grades go from 0 to 20 in steps of 0.5 (0, 0.5, 1, … 19.5, 20); any other value is rejected with a clear message. It is built with plain HTML, CSS and JavaScript. There are no frameworks, packages, logins or external services.
 
 ## Features
