@@ -5,11 +5,11 @@ const mentionButton = document.getElementById("mention-button");
 const mentionResult = document.getElementById("mention-result");
 
 const MENTIONS = [
-  { min: 16, name: "TrÃ¨s bien", meaning: "very good" },
+  { min: 16, name: "Très bien", meaning: "very good" },
   { min: 14, name: "Bien", meaning: "good" },
   { min: 12, name: "Assez bien", meaning: "fairly good" },
   { min: 10, name: "Passable", meaning: "pass" },
-  { min: 0, name: "AjournÃ©", meaning: "not passed" }
+  { min: 0, name: "Ajourné", meaning: "not passed" }
 ];
 
 mentionButton.addEventListener("click", showMention);
