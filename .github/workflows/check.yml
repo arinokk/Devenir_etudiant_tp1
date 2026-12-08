@@ -1,0 +1,55 @@
+# GitHub Action: runs automatic checks on every push and pull request.
+# See the results in the "Actions" tab of the repository.
+name: Check project
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:   # adds a "Run workflow" button in the Actions tab
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: All project files are present
+        run: |
+          missing=0
+          for f in index.html style.css average.js weighted.js final.js passfail.js mention.js \
+                   README.md TESTING.md AI_USAGE.md \
+                   .github/pull_request_template.md .github/ISSUE_TEMPLATE/bug_report.md; do
+            if [ -f "$f" ]; then echo "OK      $f"; else echo "MISSING $f"; missing=1; fi
+          done
+          exit $missing
+
+      - name: JavaScript has no syntax errors
+        run: |
+          for f in *.js; do
+            node --check "$f" && echo "OK $f"
+          done
+
+      - name: Every script and stylesheet linked in index.html exists
+        run: |
+          missing=0
+          for f in $(grep -oE '(src|href)="[^":#]+\.(js|css)"' index.html | sed -E 's/.*="([^"]+)"/\1/'); do
+            if [ -f "$f" ]; then echo "OK      $f"; else echo "MISSING $f (linked in index.html)"; missing=1; fi
+          done
+          exit $missing
+
+      - name: No broken accents (encoding check)
+        # Catches text like "TrÃ¨s bien" instead of "Très bien", which happens
+        # when a file is saved with the wrong encoding.
+        run: |
+          if grep -rnE 'Ã.|Â' --include='*.js' --include='*.html' --include='*.css' --include='*.md' .; then
+            echo "Broken accents found above. Re-save these files as UTF-8."
+            exit 1
+          fi
+          echo "OK: no broken accents"
